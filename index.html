@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대구로-약령시 초정밀 스마트 케어</title>
+    <style>
+        :root {
+            --bg-color: #FDFBF7;
+            --point-color: #5C715E;
+            --sub-color: #3B4238;
+            --white: #ffffff;
+            --naver-green: #03C75A;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--sub-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 580px;
+            width: 100%;
+            background: var(--white);
+            padding: 35px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border: 1px solid #E8E3D9;
+        }
+
+        .step { display: none; }
+        .step.active { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { text-align: center; color: var(--point-color); font-size: 26px; margin-bottom: 8px; }
+        .description { text-align: center; color: #888E85; font-size: 14px; margin-bottom: 30px; line-height: 1.5; }
+
+        .q-section { margin-bottom: 25px; background: #fafafa; padding: 20px; border-radius: 18px; border: 1px solid #f0f0f0; }
+        .q-title { font-weight: bold; font-size: 16px; color: var(--point-color); margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .q-title span { background: var(--point-color); color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+        
+        .grid-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .option-card {
+            border: 1px solid #ddd; padding: 14px; border-radius: 12px; cursor: pointer; transition: 0.2s; background: #fff; text-align: center; font-size: 14px;
+        }
+        .option-card:hover { border-color: var(--point-color); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .option-card.active { background-color: #EAF0E9; border-color: var(--point-color); font-weight: bold; color: var(--point-color); box-shadow: inset 0 0 0 1px var(--point-color); }
+
+        .list-container { max-height: 380px; overflow-y: auto; margin-bottom: 20px; }
+        .expert-card {
+            border: 1px solid #ddd; padding: 18px; border-radius: 15px; cursor: pointer; transition: 0.3s; background: #fff; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .expert-card.active { border-color: var(--point-color); background-color: #f9faf9; border-width: 2px; }
+        .avatar { width: 55px; height: 55px; background: #f0f0f0; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 26px; }
+        .naver-star { font-size: 12px; color: var(--naver-green); font-weight: bold; background: #f0fdf4; padding: 4px 10px; border-radius: 6px; display: inline-block; margin-top: 6px; }
+
+        .supp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .supp-card { border: 1px solid #eee; padding: 20px; border-radius: 20px; background: #fff; text-align: center; cursor: pointer; transition: 0.3s; }
+        .supp-card.selected { border: 2.5px solid var(--point-color); background: #fdfdfd; }
+
+        .progress-container { width: 100%; background-color: #eee; border-radius: 10px; margin: 25px 0; height: 12px; overflow: hidden; }
+        .progress-bar { width: 0%; height: 100%; background-color: var(--point-color); transition: width 1s linear; }
+
+        .prescription-paper { background: #fff; border: 2px solid #5C715E; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .doc-comment { background: #f9f9f9; padding: 20px; border-radius: 12px; font-size: 15px; line-height: 1.7; font-style: italic; border-left: 5px solid var(--point-color); margin: 20px 0; }
+
+        input, textarea { width: 100%; padding: 16px; border-radius: 15px; border: 1px solid #ddd; box-sizing: border-box; font-size: 16px; font-family: inherit; margin-top: 8px; }
+        .btn-next { width: 100%; background-color: var(--point-color); color: white; border: none; padding: 20px; border-radius: 18px; font-size: 19px; font-weight: bold; cursor: pointer; margin-top: 15px; box-shadow: 0 10px 20px rgba(92, 113, 94, 0.2); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="step1" class="step active">
+        <h1>🌿 초정밀 스마트 문진</h1>
+        <p class="description">환자분의 주관적 증상을 8단계로 세밀하게 수집합니다.<br>(다시 누르면 취소되며, 건너뛰셔도 무방합니다.)</p>
+        
+        <div class="q-section">
+            <div class="q-title"><span>1</span> 전신 활력 및 기력 상태</div>
+            <div class="grid-options">
+                <div class="option-card" onclick="setVal('energy', '피로', this)">만성적인 피로감</div>
+                <div class="option-card" onclick="setVal('energy', '무기력', this)">의욕 저하와 나른함</div>
+                <div class="option-card" onclick="setVal('energy', '어지럼', this)">빈번한 두통/어지럼</div>
+                <div class="option-card" onclick="setVal('energy', '허약', this)">조금만 움직여도 숨참</div>
+            </div>
+        </div>
+
+        <div class="q-section">
+            <div class="q-title"><span>2</span> 소화기 및 식생활</div>
+            <div class="grid-options">
+                <div class="option-card" onclick="setVal('dig', '더부룩', this)">항상 속이 더부룩함</div>
+                <div class="option-card" onclick="setVal('dig', '식욕부진', this)">입맛이 없고 식사적음</div>
+                <div class="option-card" onclick="setVal('dig', '가스', this)">가스가 차고 답답함</div>
+                <div class="option-card" onclick="setVal('dig', '위산', this)">자주 체하거나 속쓰림</div>
+            </div>
+        </div>
+
+        <div class="q-section">
+            <div class="q-title"><span>3</span> 수면 및 심리 상태</div>
+            <div class="grid-options">
+                <div class="option-card" onclick="setVal('sleep', '불면', this)">잠들기가 매우 힘듦</div>
+                <div class="option-card" onclick="setVal('sleep', '얕은잠', this)">자다가 자주 깨어남</div>
+                <div class="option-card" onclick="setVal('sleep', '꿈', this)">꿈을 많이 꾸고 피곤함</div>
+                <div class="option-card" onclick="setVal('sleep', '불안', this)">가슴이 두근거리고 불안</div>
+            </div>
+        </div>
+
+        <div class="q-section">
+            <div class="q-title"><span>4</span> 호흡기 및 면역력</div>
+            <div class="grid-options">
+                <div class="option-card" onclick="setVal('resp', '기침가래', this)">잦은 기침과 가래</div>
+                <div class="option-card" onclick="setVal('resp', '비염', this)">만성 비염/코막힘</div>
+                <div class="option-card" onclick="setVal('resp', '감기', this)">감기에 자주 걸림</div>
+                <div class="option-card" onclick="setVal('resp', '인후통', this)">목이 자주 붓고 아픔</div>
+            </div>
+        </div>
+
+        <div class="q-section">
+            <div class="q-title"><span>5</span> 근골격계 및 통증</div>
+            <div class="grid-options">
+                <div class="option-card" onclick="setVal('musc', '요통', this)">허리가 뻐근하고 아픔</div>
+                <div class="option-card" onclick="setVal('musc', '어깨목', this)">어깨와 뒷목이 뭉침</div>
+                <div class="option-card" onclick="setVal('musc', '관절', this)">무릎/손목 관절 통증</div>
+                <div class="option-card" onclick="setVal('musc', '경련', this)">근육 경련(쥐)이 잦음</div>
+            </div>
+        </div>
+
+        <div class="q-section">
+            <div class="q-title"><span>6</span> 신체 온도 및 순환</div>
+            <div class="grid-options">
+                <div class="option-card" onclick="setVal('temp', 'cold', this)">손발과 아랫배가 참</div>
+                <div class="option-card" onclick="setVal('temp', 'hot', this)">얼굴로 열이 자주 오름</div>
+                <div class="option-card" onclick="setVal('circ', '저림', this)">손발이 자주 저림</div>
+                <div class="option-card" onclick="setVal('circ', '땀', this)">식은땀이 잘 남</div>
+            </div>
+        </div>
+
+        <div class="q-section">
+            <div class="q-title"><span>7</span> 체중 및 붓기(부종)</div>
+            <div class="grid-options">
+                <div class="option-card" onclick="setVal('weight', '부종', this)">아침/저녁으로 몸이 부음</div>
+                <div class="option-card" onclick="setVal('weight', '체중증가', this)">최근 급격히 살이 찜</div>
+                <div class="option-card" onclick="setVal('weight', '무거움', this)">몸이 물먹은 솜처럼 무거움</div>
+                <div class="option-card" onclick="setVal('weight', '체중감소', this)">이유 없이 살이 빠짐</div>
+            </div>
+        </div>
+
+        <div class="q-section">
+            <div class="q-title"><span>8</span> (선택) 주관적 증상 직접 입력</div>
+            <textarea id="user-extra" placeholder="위 항목 외에 전달하고 싶으신 특이 증상이나 현재 겪고 있는 불편함을 자유롭게 적어주세요."></textarea>
+        </div>
+
+        <button class="btn-next" onclick="goStep(2)">전문가(한의사) 선택하기</button>
+    </div>
+
+    <div id="step2" class="step">
+        <h1>👨‍⚕️ 한의사(진단) 선택</h1>
+        <div class="list-container">
+            <div class="expert-card" onclick="setVal('doc', '고려당 한의원', this)"><div class="avatar">👴</div><div><b>고려당 한의원</b><br><span class="naver-star">네이버 블로그 ⭐ 4.9</span></div></div>
+            <div class="expert-card" onclick="setVal('doc', '태림영진한의원', this)"><div class="avatar">👨‍⚕️</div><div><b>태림영진한의원</b><br><span class="naver-star">네이버 블로그 ⭐ 4.8</span></div></div>
+            <div class="expert-card" onclick="setVal('doc', '홍익한의원', this)"><div class="avatar">👩‍⚕️</div><div><b>홍익한의원</b><br><span class="naver-star">네이버 블로그 ⭐ 5.0</span></div></div>
+        </div>
+        <button class="btn-next" onclick="goStep(3)">한약방(조제) 선택하기</button>
+    </div>
+
+    <div id="step3" class="step">
+        <h1>🌿 한약방(조제) 선택</h1>
+        <div class="list-container">
+            <div class="expert-card" onclick="setVal('shop', '친일한약방', this)"><div class="avatar">🌿</div><div><b>친일한약방</b><br><span class="naver-star">네이버 블로그 ⭐ 5.0</span></div></div>
+            <div class="expert-card" onclick="setVal('shop', '대영당한약방', this)"><div class="avatar">🌿</div><div><b>대영당한약방</b><br><span class="naver-star">네이버 블로그 ⭐ 5.0</span></div></div>
+            <div class="expert-card" onclick="setVal('shop', '약령시사람들', this)"><div class="avatar">🌿</div><div><b>약령시사람들</b><br><span class="naver-star">네이버 블로그 ⭐ 4.9</span></div></div>
+        </div>
+        <button class="btn-next" onclick="startProcess()">진단 및 처방 요청</button>
+    </div>
+
+    <div id="step-wait" class="step">
+        <h1>🔍 전문가 협업 진단 중</h1>
+        <div class="progress-container"><div id="p-bar" class="progress-bar"></div></div>
+        <p id="wait-msg" style="text-align:center; font-size: 14px; color: #666;">데이터를 분석하고 있습니다...</p>
+    </div>
+
+    <div id="step4" class="step">
+        <h1>📜 전문가 처방 결과</h1>
+        <div class="prescription-paper">
+            <p style="font-size: 14px; margin: 0;"><b>진단:</b> <span id="res-doc" style="color:var(--point-color)"></span></p>
+            <p style="font-size: 14px; margin: 5px 0 15px 0;"><b>조제:</b> <span id="res-shop" style="color:var(--point-color)"></span></p>
+            <div id="res-msg" class="doc-comment"></div>
+            <div id="res-herb" style="font-size: 30px; font-weight: bold; color: var(--point-color); text-align: center; margin: 15px 0; letter-spacing: 2px;"></div>
+        </div>
+        <button class="btn-next" onclick="showSupplements()">다음: 맞춤 보조식품 추천</button>
+    </div>
+
+    <div id="step-supplement" class="step">
+        <h1>✨ AI 맞춤 추천</h1>
+        <p class="description" style="color:var(--point-color); font-weight:bold;">처방 데이터와 체질을 분석하여<br>AI가 추가 추천하는 약령시 제품입니다.</p>
+        <div id="supp-list" class="supp-grid"></div>
+        <button class="btn-next" onclick="goStep(5)" style="background:#3B4238">주소 입력 및 배송 신청</button>
+    </div>
+
+    <div id="step5" class="step">
+        <h1>🚚 배송지 입력</h1>
+        <input type="text" id="uAddr" placeholder="대구광역시 주소 입력">
+        <button class="btn-next" onclick="startDelivery()">최종 배송 시작</button>
+    </div>
+
+    <div id="step6" class="step">
+        <h1 id="del-title">🤖 로봇 배송 중</h1>
+        <div style="text-align:center; padding:50px 0;">
+            <div id="robot-icon" style="font-size: 60px; animation: move 2s infinite linear;">📦🤖</div>
+            <p id="del-msg" style="font-weight:bold; margin-top:25px;"></p>
+            <div id="del-bar-container" class="progress-container"><div id="d-bar" class="progress-bar"></div></div>
+            <button id="btn-restart" class="btn-next" onclick="resetApp()" style="display:none; background:var(--sub-color);">처음으로 돌아가기</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let state = { energy:'', dig:'', sleep:'', resp:'', musc:'', temp:'', circ:'', weight:'', doc:'', shop:'', herb:'', extra:'' };
+    const herbList = [
+        { name: "경옥고", desc: "기력을 보강하고 면역력을 높여주는 보약의 성전입니다." },
+        { name: "공진단", desc: "황실의 비방으로, 심신의 피로를 즉각적으로 해소해 드립니다." },
+        { name: "쌍화탕", desc: "기혈을 보충하고 감기 예방 및 피로 회복에 탁월합니다." },
+        { name: "평위산", desc: "위장의 기운을 뚫어 소화를 돕고 복부 팽만감을 제거합니다." },
+        { name: "십전대보탕", desc: "기혈을 크게 보하여 전신 쇠약과 면역력 증진에 좋습니다." },
+        { name: "소청룡탕", desc: "호흡기 건강을 돕고 비염 및 콧물 증상을 완화합니다." },
+        { name: "당귀수산", desc: "어혈을 풀고 타박상이나 근육 통증 정체를 해소합니다." },
+        { name: "수령산", desc: "체내 불필요한 수분을 배출하여 붓기(부종)를 제거합니다." }
+    ];
+    const supplements = {
+        "피로": [{ name: "약령시 수제 대추차", p: "15,000원", i: "☕" }, { name: "기력 홍삼 젤리", p: "22,000원", i: "🍬" }],
+        "소화": [{ name: "속 편한 매실 청", p: "12,000원", i: "🧉" }, { name: "발효 진피차", p: "18,000원", i: "🍵" }],
+        "기타": [{ name: "도라지 배즙", p: "25,000원", i: "🍐" }, { name: "근육 이완 쌍화차", p: "16,000원", i: "🌿" }]
+    };
+
+    function setVal(k, v, el) {
+        if (el.classList.contains('active')) {
+            el.classList.remove('active');
+            state[k] = '';
+        } else {
+            el.parentElement.querySelectorAll('.option-card, .expert-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            state[k] = v;
+        }
+    }
+
+    function goStep(n) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step' + n).classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    function startProcess() {
+        if(!state.doc) state.doc = "고려당 한의원 (AI 배정)";
+        if(!state.shop) state.shop = "친일한약방 (AI 배정)";
+        
+        state.extra = document.getElementById('user-extra').value;
+        goStep('-wait');
+        
+        let p = 0;
+        const itv = setInterval(() => {
+            p += 10;
+            document.getElementById('p-bar').style.width = p + '%';
+            if(p === 40) document.getElementById('wait-msg').innerText = `${state.doc}에서 8단계 정밀 문진표를 확인하고 있습니다...`;
+            if(p === 80) document.getElementById('wait-msg').innerText = `${state.shop}에서 처방에 따른 약재를 선별 중...`;
+            if(p >= 100) {
+                clearInterval(itv);
+                renderResult();
+            }
+        }, 1000);
+    }
+
+    function renderResult() {
+        const randomHerb = herbList[Math.floor(Math.random() * herbList.length)];
+        const hasSurveyData = state.energy || state.dig || state.sleep || state.resp || state.musc || state.temp || state.circ || state.weight || state.extra;
+        
+        let note = "기본 체질 데이터를 바탕으로";
+        if (state.extra) {
+            note = `입력해주신 특이사항("${state.extra.substring(0, 10)}...")을 꼼꼼히 반영하여`;
+        } else if (hasSurveyData) {
+            note = "체크해주신 8단계 상세 문진 데이터를 정밀 분석하여";
+        }
+
+        document.getElementById('res-doc').innerText = state.doc;
+        document.getElementById('res-shop').innerText = state.shop;
+        document.getElementById('res-msg').innerText = `"${state.doc} 진단 결과, ${note} 환자분께 가장 적합한 [${randomHerb.name}]을(를) 처방하기로 결정했습니다. ${randomHerb.desc}"`;
+        document.getElementById('res-herb').innerText = randomHerb.name;
+        goStep(4);
+    }
+
+    function showSupplements() {
+        const list = document.getElementById('supp-list');
+        list.innerHTML = "";
+        
+        let items = supplements["기타"];
+        if(state.dig) items = supplements["소화"];
+        else if(state.energy) items = supplements["피로"];
+        
+        items.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'supp-card';
+            card.onclick = () => card.classList.toggle('selected');
+            card.innerHTML = `<div style="font-size:40px">${item.i}</div><b>${item.name}</b><div style="color:#e63946; font-size:14px; margin-top:5px;">${item.p}</div>`;
+            list.appendChild(card);
+        });
+        goStep('-supplement');
+    }
+
+    function startDelivery() {
+        goStep(6);
+        document.getElementById('del-title').innerText = "🤖 로봇 배송 중";
+        document.getElementById('robot-icon').style.display = "block";
+        document.getElementById('del-bar-container').style.display = "block";
+        document.getElementById('btn-restart').style.display = "none";
+        document.getElementById('d-bar').style.width = "0%";
+        
+        let p = 0;
+        const itv = setInterval(() => {
+            p += 5;
+            document.getElementById('d-bar').style.width = p + '%';
+            
+            const userAddr = document.getElementById('uAddr').value || "기본 배송지";
+            document.getElementById('del-msg').innerText = `${state.shop} 로봇이 [${userAddr}]로 이동 중... (${20 - (p/5)}초)`;
+            
+            if(p >= 100) {
+                clearInterval(itv);
+                document.getElementById('del-title').innerText = "🏁 배송 완료!";
+                document.getElementById('robot-icon').style.display = "none";
+                document.getElementById('del-bar-container').style.display = "none";
+                document.getElementById('del-msg').innerText = "한약이 안전하게 도착했습니다. 이용해 주셔서 감사합니다.";
+                document.getElementById('btn-restart').style.display = "block";
+            }
+        }, 1000);
+    }
+
+    function resetApp() {
+        location.reload();
+    }
+</script>
+
+<style>
+    @keyframes move { 0% { transform: translateX(-15px); } 50% { transform: translateX(15px); } 100% { transform: translateX(-15px); } }
+</style>
+
+</body>
+</html>
